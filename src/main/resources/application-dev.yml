@@ -1,0 +1,7 @@
+# Development: `mvn spring-boot:run -Dspring-boot.run.profiles=dev`
+# Codes are printed in this console instead of being sent by SMS (see LoggingOtpSender).
+gramam:
+  cors:
+    allowed-origin-patterns:
+      - http://localhost:*
+      - http://127.0.0.1:*

@@ -11,16 +11,21 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.gramam.api.auth.config.AuthConfig;
+import com.gramam.api.auth.config.SecurityConfig;
 import com.gramam.api.schemes.exception.SchemeNotFoundException;
 import com.gramam.api.schemes.model.Scheme;
 import com.gramam.api.schemes.model.SchemeLevel;
 import com.gramam.api.schemes.service.SchemeService;
 
 @WebMvcTest(SchemeController.class)
+// The real security rules: schemes must stay readable without signing in.
+@Import({ AuthConfig.class, SecurityConfig.class })
 class SchemeControllerTests {
 
 	@Autowired

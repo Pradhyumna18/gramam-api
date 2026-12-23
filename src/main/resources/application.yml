@@ -18,3 +18,12 @@ management:
     health:
       probes:
         enabled: true
+
+gramam:
+  auth:
+    # Key for signing access tokens (at least 32 characters). Set it with an environment variable, never in a file.
+    # Left empty, a random key is made at startup and every restart ends all sessions.
+    secret: ${GRAMAM_AUTH_SECRET:}
+  cors:
+    # Browser origins allowed to call the API (a web build served from another address). The apps do not need this.
+    allowed-origin-patterns: ${GRAMAM_CORS_ORIGINS:}
